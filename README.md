@@ -80,10 +80,14 @@ This project also produced a *Threat Intelligence – SOC Handover Report* and a
 
 ## Community contributions
 
-While validating The Gentlemen's vulnerable drivers, I found that both driver versions reported by Acronis TRU (Lenovo BootRepair.sys 2.5.30.11281 and Safetica STProcessMonitor 11.26.18) are already catalogued in [LOLDrivers](https://www.loldrivers.io/), but the two driver hashes Acronis published are not. As far as I could find, Acronis is also the first public source linking BootRepair.sys to The Gentlemen. I reported this to the LOLDrivers project:
+### LOLDrivers – The Gentlemen ransomware driver hashes (Nov–Dec 2026)
 
-- Issue [#504](https://github.com/magicsword-io/LOLDrivers/issues/504): the two new hashes, proposed as context only (no samples are public) — *Status: open*
-- Pull request [#505](https://github.com/magicsword-io/LOLDrivers/pull/505): adds the Acronis report as a reference to both driver entries — *Status: open, awaiting review*
+- **[Issue #504](https://github.com/magicsword-io/LOLDrivers/issues/504):** Reported two previously unseen driver SHA-256 hashes from Acronis TRU's October 2026 analysis of The Gentlemen ransomware's EDR killers. *Accepted:* the maintainer recorded them as context-only research in [PR #519](https://github.com/magicsword-io/LOLDrivers/pull/519) ([`evidence/research/the-gentlemen-acronis.yaml.context-only`](https://github.com/magicsword-io/LOLDrivers/blob/main/evidence/research/the-gentlemen-acronis.yaml.context-only)), linked to the Safetica ProcessMonitorDriver 11.26.18 (CVE-2025-70795) and Lenovo BootRepair.sys 2.5.30.11281 entries.
+- **[PR #505](https://github.com/magicsword-io/LOLDrivers/pull/505):** Added the Acronis report as an in-the-wild reference on both driver entries. *Merged December 2026 after maintainer review; all validation checks passed.*
+
+**What I found:** The hashes were missing from VirusTotal and LOLDrivers, but checking the catalogue showed that both driver *versions* were already listed under different hashes. So the new information was the hashes and the campaign link. As far as I could find, Acronis TRU is the first public source tying Lenovo BootRepair.sys to The Gentlemen. The hashes are third-party reported and not independently verified, which is why they're recorded as context-only and not as blocking indicators.
+
+**Why it matters for detection:** These hashes alone won't catch this activity. The driver-load rule in this repo ([Sigma](detections/sigma/gentlemen/gentlemen_byovd_driver_load.yml), and query GT-1 in the [KQL](detections/kql/gentlemen_defender_kql.kql)) also matches the known driver names and the `_clone_….sys` file-naming pattern Acronis reported.
 
 ## Disclaimer
 
